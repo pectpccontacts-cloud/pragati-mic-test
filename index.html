@@ -145,6 +145,46 @@ function stopRecording() {
     document.getElementById("stopBtn").disabled = true;
   }
 }
+function submitAnswer() {
+
+  if (!audioBlob) {
+    alert("Please record your answer first.");
+    return;
+  }
+
+  if (!window.opener || window.opener.closed) {
+    alert("Please keep the original interview window open.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onloadend = function() {
+
+    const base64Audio = reader.result.split(",")[1];
+
+    const params = new URLSearchParams(window.location.search);
+
+    window.opener.postMessage(
+      {
+        type: "PRAGATI_AUDIO_SUBMISSION",
+        interviewId: params.get("interviewId"),
+        questionId: params.get("questionId"),
+        base64Audio: base64Audio,
+        mimeType: audioBlob.type,
+        durationSeconds: recordingDuration
+      },
+      "*"
+    );
+
+    document.getElementById("submitStatus").textContent =
+      "Answer sent to interview window. Awaiting confirmation.";
+
+  };
+
+  reader.readAsDataURL(audioBlob);
+}
+  
 </script>
 </body>
 </html>
