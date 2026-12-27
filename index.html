@@ -59,6 +59,17 @@ let stream;
 let recorder;
 let chunks = [];
 
+  const params = new URLSearchParams(window.location.search);
+
+document.getElementById("interviewId").textContent =
+  params.get("interviewId") || "Not provided";
+
+document.getElementById("questionId").textContent =
+  params.get("questionId") || "Not provided";
+
+document.getElementById("duration").textContent =
+  params.get("duration") || "Not provided";
+
 async function startRecording() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({
