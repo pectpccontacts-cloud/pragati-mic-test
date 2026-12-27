@@ -93,6 +93,11 @@ async function startRecording() {
       const blob = new Blob(chunks, {
         type: recorder.mimeType
       });
+      audioBlob = blob;
+
+recordingDuration = Math.round(
+  (Date.now() - recordingStartTime) / 1000
+);
 
       const url = URL.createObjectURL(blob);
 
