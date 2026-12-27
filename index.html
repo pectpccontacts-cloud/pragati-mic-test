@@ -104,7 +104,10 @@ async function startRecording() {
 recordingDuration = Math.round(
   (Date.now() - recordingStartTime) / 1000
 );
+document.getElementById("submitBtn").disabled = false;
 
+document.getElementById("submitStatus").textContent =
+  "Recording ready for submission.";
       const url = URL.createObjectURL(blob);
 
       document.getElementById("playback").innerHTML =
