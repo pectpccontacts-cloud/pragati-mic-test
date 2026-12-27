@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pragati Microphone Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+      background: #f4f6f9;
+    }
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+    button {
+      padding: 12px 22px;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #1769aa;
+      color: white;
+    }
+    #status {
+      margin: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>Pragati AI HR Interview</h2>
+    <h3>Microphone Recording Test</h3>
+
+    <p id="status">Ready to test microphone</p>
+
+    <button onclick="startRecording()">Start Recording</button>
+    <button onclick="stopRecording()" disabled id="stopBtn">
+      Stop Recording
+    </button>
+
+    <div id="playback"></div>
+  </div>
+
+<script>
+let stream;
+let recorder;
+let chunks = [];
+
+async function startRecording() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    recorder = new MediaRecorder(stream);
+    chunks = [];
+
+    recorder.ondataavailable = event => {
+      if (event.data.size > 0) {
+        chunks.push(event.data);
+      }
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, {
+        type: recorder.mimeType
+      });
+
+      const url = URL.createObjectURL(blob);
+
+      document.getElementById("playback").innerHTML =
+        '<h3>Recording Playback</h3>' +
+        '<audio controls src="' + url + '"></audio>';
+
+      stream.getTracks().forEach(track => track.stop());
+
+      document.getElementById("status").textContent =
+        "Recording completed successfully!";
+    };
+
+    recorder.start();
+
+    document.getElementById("status").textContent =
+      "Recording in progress...";
+
+    document.getElementById("stopBtn").disabled = false;
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      error.name + " | " + error.message;
+    console.error(error);
+  }
+}
+
+function stopRecording() {
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+    document.getElementById("stopBtn").disabled = true;
+  }
+}
+</script>
+</body>
+</html>
