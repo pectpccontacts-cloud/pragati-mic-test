@@ -106,7 +106,12 @@ async function startRecording() {
         "Recording completed successfully!";
     };
 
+recordingStartTime = Date.now();
+audioBlob = null;
+recordingDuration = 0;
+    
     recorder.start();
+    
 
     document.getElementById("status").textContent =
       "Recording in progress...";
