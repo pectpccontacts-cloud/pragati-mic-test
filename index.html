@@ -58,6 +58,10 @@
 let stream;
 let recorder;
 let chunks = [];
+  
+let audioBlob = null;
+let recordingDuration = 0;
+let recordingStartTime = 0;
 
   const params = new URLSearchParams(window.location.search);
 
